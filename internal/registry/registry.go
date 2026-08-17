@@ -215,12 +215,11 @@ func (r *Registry) AllocBatch(sources []string) ([]AllocResult, error) {
 // Stats returns a snapshot of the registry counters.
 func (r *Registry) Stats() Stats {
 	r.mu.Lock()
-	r.lastStats = Stats{
+	defer r.mu.Unlock()
+	return Stats{
 		Sources:     len(r.forward),
 		Codes:       len(r.reverse),
 		NextCounter: r.counter,
 		Collisions:  r.collisions,
 	}
-	r.mu.Unlock()
-	return r.lastStats
 }
